@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathies Quick Quiz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #fff7f0, #ffe3ec);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff5c8a;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      font-size: 2rem;
+      margin: 25px 0;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 15px;
+      border: 2px solid #ffd0dd;
+      font-size: 1.1rem;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 15px;
+      background: #ff5c8a;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: #ff3f74;
+    }
+
+    .score {
+      margin-top: 20px;
+      color: #444;
+      font-size: 1.1rem;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .timer {
+      margin-top: 10px;
+      color: #ff5c8a;
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mathies ✨</h1>
+    <p class="subtitle">Quick Math Challenge</p>
+
+    <div class="question" id="question">5 + 5</div>
+
+    <input type="number" id="answer" placeholder="Tulis jawabanmu" />
+
+    <button onclick="checkAnswer()">Cek Jawaban</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="score">Skor: <span id="score">0</span></div>
+
+    <div class="timer">⏰ Waktu: <span id="time">10</span>s</div>
+
+    <div class="footer">Made with ♡ for Mathies</div>
+  </div>
+
+  <script>
+    let num1, num2, correctAnswer;
+    let score = 0;
+    let timeLeft = 10;
+    let timer;
+
+    function generateQuestion() {
+      num1 = Math.floor(Math.random() * 20) + 1;
+      num2 = Math.floor(Math.random() * 20) + 1;
+
+      const operations = ['+', '-', '×'];
+      const operation = operations[Math.floor(Math.random() * operations.length)];
+
+      if (operation === '+') {
+        correctAnswer = num1 + num2;
+      } else if (operation === '-') {
+        correctAnswer = num1 - num2;
+      } else {
+        correctAnswer = num1 * num2;
+      }
+
+      document.getElementById('question').textContent = `${num1} ${operation} ${num2}`;
+      document.getElementById('answer').value = '';
+
+      resetTimer();
+    }
+
+    function checkAnswer() {
+      const userAnswer = Number(document.getElementById('answer').value);
+      const message = document.getElementById('message');
+
+      if (userAnswer === correctAnswer) {
+        score++;
+        document.getElementById('score').textContent = score;
+        message.textContent = '🎉 Benar!';
+        message.style.color = '#22aa55';
+      } else {
+        message.textContent = `❌ Salah! Jawaban: ${correctAnswer}`;
+        message.style.color = '#ff4d6d';
+      }
+
+      generateQuestion();
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 10;
+      document.getElementById('time').textContent = timeLeft;
+
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('time').textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          document.getElementById('message').textContent = `⏰ Waktu habis! Jawaban: ${correctAnswer}`;
+          document.getElementById('message').style.color = '#ff8c42';
+          generateQuestion();
+        }
+      }, 1000);
+    }
+
+    generateQuestion();
+  </script>
+</body>
+</html>
